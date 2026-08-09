@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/samples/">
+    <File Path="samples/build-test.yml" />
+  </Folder>
   <Folder Name="/Элементы решения/">
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
