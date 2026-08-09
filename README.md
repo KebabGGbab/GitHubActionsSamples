@@ -8,7 +8,9 @@
 - [dotnet-build-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/dotnet-build-test.yml): 
 сборка и тестирование репозитория на разных операционных системах.
 - [nuget-publish-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/nuget-publish-test.yml): 
-публикация всех проектов из репозитория на тестовом сервере менеджера пакетов NuGet. 
+публикация всех проектов из репозитория на тестовом сервере менеджера пакетов NuGet.
+- [nuget-publish-github.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/nuget-publish-github.yml): 
+публикация всех проектов из репозитория в GitHub Packages в реестре NuGet.
 
 ## Лицензия, Copyright и др.
 
