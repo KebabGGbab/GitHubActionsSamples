@@ -1,5 +1,5 @@
 # https://github.com/KebabGGbab/GitHubActionsSamples
-# Публикация всех проектов из репозитория в менеджере пакетов NuGet. 
+# Публикация всех проектов из репозитория на тестовом сервере менеджера пакетов NuGet. 
 
 name: NuGet — Publish to Test Registry
 run-name: ${{ github.EVENT_NAME }} by ${{ github.ACTOR }}
@@ -52,7 +52,7 @@ jobs:
         retention-days: 1
 
 
-  # Публикация на NuGet
+  # Публикация пакета на тестовом сервере NuGet
   nuget-publish:
     needs: [ build-test-pack ]
     name: Publish-To-NuGet
