@@ -11,6 +11,8 @@
 публикация всех проектов из репозитория на тестовом сервере менеджера пакетов NuGet.
 - [nuget-publish-github.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/nuget-publish-github.yml): 
 публикация всех проектов из репозитория в GitHub Packages в реестре NuGet.
+- [nuget-publish-multi.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/nuget-publish-multi.yml): 
+публикация всех проектов из репозитория в нескольких менеджерах пакетов.
 
 ## Лицензия, Copyright и др.
 

@@ -2,6 +2,7 @@
   <Folder Name="/samples/">
     <File Path="samples/dotnet-build-test.yml" />
     <File Path="samples/nuget-publish-github.yml" />
+    <File Path="samples/nuget-publish-multi.yml" />
     <File Path="samples/nuget-publish-test.yml" />
   </Folder>
   <Folder Name="/Элементы решения/">
