@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/samples/">
-    <File Path="samples/build-test.yml" />
+    <File Path="samples/dotnet-build-test.yml" />
   </Folder>
   <Folder Name="/Элементы решения/">
     <File Path=".gitattributes" />

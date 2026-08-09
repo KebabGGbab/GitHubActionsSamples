@@ -5,7 +5,7 @@
 Проект, в котором я собрал свои примеры рабочих процессов GitHub Actions. 
 
 На данный момент есть следующие файлы рабочих процессов:
-- [build-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/build-test.yml): 
+- [dotnet-build-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/dotnet-build-test.yml): 
 сборка и тестирование репозитория на разных операционных системах.
 
 ## Лицензия, Copyright и др.

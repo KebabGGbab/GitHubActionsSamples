@@ -1,6 +1,7 @@
 # https://github.com/KebabGGbab/GitHubActionsSamples
+# Сборка и тестирование репозитория на разных операционных системах.
 
-name: Build And Test
+name: .NET — Build and Test
 run-name: ${{ github.EVENT_NAME }} by ${{ github.ACTOR }}
 
 on:
