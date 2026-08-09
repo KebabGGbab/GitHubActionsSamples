@@ -1,0 +1,84 @@
+# https://github.com/KebabGGbab/GitHubActionsSamples
+# Публикация всех проектов из репозитория в менеджере пакетов NuGet. 
+
+name: NuGet — Publish to Test Registry
+run-name: ${{ github.EVENT_NAME }} by ${{ github.ACTOR }}
+
+on:
+  release:
+    types: [ created ]
+  workflow_dispatch:
+
+jobs:
+
+  # Сборка, тестирование, упаковка кода в пакет NuGet
+  build-test-pack:
+    name: Build-Test-Pack
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      DOTNET_VERSION: '10.0.x'
+        
+    steps:
+
+    - name: Clone repository
+      uses: actions/checkout@v6
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: Install dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+
+    - name: Test
+      run: dotnet test --no-build --configuration Release --verbosity normal 
+
+    - name: NuGet pack
+      run: dotnet pack --no-build --configuration Release --output ./artifacts
+
+    - name: Upload NuGet pack
+      uses: actions/upload-artifact@v7
+      with:
+        name: nuget_pack
+        path: | 
+          ./artifacts/*.nupkg
+          ./artifacts/*.snupkg
+        if-no-files-found: error
+        retention-days: 1
+
+
+  # Публикация на NuGet
+  nuget-publish:
+    needs: [ build-test-pack ]
+    name: Publish-To-NuGet
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    env:
+      NUGET_TOKEN_URL: 'https://int.nugettest.org/api/v2/token'
+      NUGET_AUDIENCE: 'https://int.nugettest.org'
+      NUGET_SOURCE: 'https://apiint.nugettest.org/v3/index.json'
+
+    steps:
+
+    - name: Download NuGet pack
+      uses: actions/download-artifact@v8
+      with:
+        name: nuget_pack
+        path: ./artifacts
+
+    - name: Login-To-NuGet
+      id: login-nuget
+      uses: NuGet/login@v1
+      with:
+        user: ${{ secrets.NUGET_USER_NAME }}
+        token-service-url: ${{ env.NUGET_TOKEN_URL }}
+        audience: ${{ env.NUGET_AUDIENCE }}
+
+    - name: NuGet push
+      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ steps.login-nuget.outputs.NUGET_API_KEY }} --source ${{ env.NUGET_SOURCE }} --skip-duplicate

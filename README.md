@@ -7,6 +7,8 @@
 На данный момент есть следующие файлы рабочих процессов:
 - [dotnet-build-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/dotnet-build-test.yml): 
 сборка и тестирование репозитория на разных операционных системах.
+- [nuget-publish-test.yml](https://github.com/KebabGGbab/GitHubActionsSamples/tree/main/samples/nuget-publish-test.yml): 
+публикация всех проектов из репозитория в менеджере пакетов NuGet. 
 
 ## Лицензия, Copyright и др.
 
